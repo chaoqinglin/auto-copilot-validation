@@ -1,0 +1,103 @@
+# =============================================================================
+# PBS Auto-CI Pipeline Configuration
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# 代码仓库
+# ---------------------------------------------------------------------------
+repository:
+  path: "../pluribus-pbs"                    # 本地仓库路径 (相对于 auto-copilot/)
+  remote: "origin"
+  branch: "pbs-upstream-cff777f"             # 跟踪的分支
+  clone_url: "https://github.com/intel-analytics/pluribus.git"
+
+# ---------------------------------------------------------------------------
+# 定时调度
+# ---------------------------------------------------------------------------
+scheduler:
+  enabled: true
+  interval_days: 2                           # 每 2 天执行
+  cron: "0 2 */2 * *"                        # Cron: 每隔 2 天凌晨 2:00
+
+# ---------------------------------------------------------------------------
+# 代码同步 (Stage 1)
+# ---------------------------------------------------------------------------
+code_sync:
+  max_retries: 3                             # 网络失败重试次数
+  retry_delay: 60                            # 重试间隔 (秒)
+
+# ---------------------------------------------------------------------------
+# 编译构建 (Stage 2)
+# ---------------------------------------------------------------------------
+build:
+  script: "../script/pluribus-pbs_build_release.bat"  # 编译脚本路径
+  timeout_seconds: 3600                      # 编译超时: 1 小时
+  error_patterns:                            # 额外的错误匹配模式
+    - "error C\\d+"                          # MSVC 编译错误
+    - "LNK\\d+"                              # 链接错误
+    - "fatal error"                          # 致命错误
+    - "FAILED:"                              # Ninja 构建失败
+
+# ---------------------------------------------------------------------------
+# 评估系统 (Stage 3)
+# ---------------------------------------------------------------------------
+eval_system:
+  server_dir: "../pluribus/eval-system-thunderScale"        # 评估系统根目录
+  backend_cmd: "uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload"  # 后端启动命令
+  backend_cwd: "../pluribus/eval-system-thunderScale/server"   # 后端工作目录 (app.main 所在)
+  frontend_cmd: "npm run dev"                                  # 前端启动命令 (port 3000)
+  frontend_cwd: "../pluribus/eval-system-thunderScale/server/frontend"  # 前端工作目录 (package.json)
+  health_url: "http://localhost:8001/health"                   # 健康检查 URL (403 也视为运行中)
+  startup_timeout: 120                                         # 启动超时 (秒)
+
+# ---------------------------------------------------------------------------
+# 测试执行 (Stage 4)
+# ---------------------------------------------------------------------------
+tests:
+  eval_config: "../pluribus/eval-system-thunderScale/config/eval_config.yaml"
+  report_config: "../pluribus/eval-system-thunderScale/config/report_config.yaml"
+  tasks_dir: "../pluribus/eval-system-thunderScale/tasks"
+  reports_dir: "../pluribus/eval-system-thunderScale/reports"
+  scripts_dir: "../pluribus/eval-system-thunderScale/scripts"
+  run_single: true                           # 执行 PBS 单 Agent 测试
+  run_group: true                            # 执行 PBS 多节点测试
+  report_cmd: ""                             # 留空则使用默认命令
+  quality_thresholds:
+    printable_ratio: 0.90                    # 乱码检测: 可打印字符比率阈值
+    ppl_delta_threshold: 5.0                 # PPL 回归检测: ΔPPL% 阈值
+
+# ---------------------------------------------------------------------------
+# 超时配置
+# ---------------------------------------------------------------------------
+timeouts:
+  test_timeout: 7200                         # 测试超时: 2 小时
+  report_timeout: 600                        # 报告生成超时: 10 分钟
+
+# ---------------------------------------------------------------------------
+# Copilot SDK (Stage 6)
+# ---------------------------------------------------------------------------
+copilot:
+  model: "gpt-4.1"                           # Copilot SDK 使用的模型
+  streaming: true                            # 启用流式输出
+  analysis_confidence_threshold: 0.7         # 自动生成 PR 的置信度阈值
+  max_analysis_retries: 2                    # 分析重试次数
+
+# ---------------------------------------------------------------------------
+# GitHub 集成
+# ---------------------------------------------------------------------------
+github:
+  upstream_repo: "ggml-org/llama.cpp"        # 上游 llama.cpp 仓库
+  fork_repo: "intel-analytics/pluribus"      # Fork 仓库 (提交 PR 的目标)
+  pr_base_branch: "pbs-upstream-cff777f"     # PR 的基础分支
+  pr_draft: true                             # 总是创建 draft PR
+  pr_labels:                                 # PR 标签
+    - "auto-ci"
+    - "needs-review"
+
+# ---------------------------------------------------------------------------
+# 输出与日志
+# ---------------------------------------------------------------------------
+output:
+  runs_dir: "./runs"                         # 每次运行的数据目录
+  logs_dir: "./logs"                         # 应用日志目录
+  max_runs_keep: 30                          # 保留最近 N 次运行数据

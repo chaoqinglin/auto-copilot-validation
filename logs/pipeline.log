@@ -1,0 +1,40 @@
+2026-02-24 23:32:59,312 [INFO] __main__: ============================================================
+2026-02-24 23:32:59,313 [INFO] __main__: PBS Auto-CI Pipeline — Single Run
+2026-02-24 23:32:59,313 [INFO] __main__: ============================================================
+2026-02-24 23:32:59,321 [INFO] src.pipeline: Pipeline run started: 20260224_233259 (trigger=manual)
+2026-02-24 23:32:59,322 [INFO] src.pipeline: Pipeline: idle → code_sync
+2026-02-24 23:33:11,462 [INFO] src.stages.stage_code_sync: No new code. Repository is up to date.
+2026-02-24 23:33:11,464 [INFO] src.pipeline: No new code detected. Pipeline complete.
+2026-02-24 23:33:11,464 [INFO] src.pipeline: Pipeline: code_sync → done
+2026-02-24 23:33:11,467 [INFO] src.pipeline: Pipeline cleanup complete.
+2026-02-24 23:33:11,467 [INFO] __main__: Pipeline finished: run_id=20260224_233259, state=done
+2026-02-24 23:33:11,467 [INFO] __main__:   ✅ code_sync: success (12.1s)
+2026-02-24 23:36:13,135 [INFO] __main__: ============================================================
+2026-02-24 23:36:13,135 [INFO] __main__: PBS Auto-CI Pipeline — Single Run
+2026-02-24 23:36:13,136 [INFO] __main__: ============================================================
+2026-02-24 23:36:13,143 [INFO] src.pipeline: Pipeline run started: 20260224_233613 (trigger=manual)
+2026-02-24 23:36:13,143 [INFO] src.pipeline: Pipeline: idle → code_sync
+2026-02-24 23:36:16,107 [INFO] src.stages.stage_code_sync: New code detected: 1682e01d → b4a961f2 (1 commits)
+2026-02-24 23:36:16,110 [INFO] src.pipeline: Pipeline: code_sync → build
+2026-02-24 23:36:16,112 [INFO] src.stages.stage_build: Executing build script: C:\workspace\projects\multi-node\script\pluribus-pbs_build_release.bat
+2026-02-24 23:36:16,112 [INFO] src.stages.stage_build: Build log: runs\20260224_233613\build.log
+2026-02-24 23:41:31,091 [INFO] src.utils.build_parser: Parsed 0 unique build errors
+2026-02-24 23:41:31,098 [INFO] src.stages.stage_build: Build succeeded (exit=0, errors=0, warnings=1399)
+2026-02-24 23:41:31,100 [INFO] src.pipeline: Pipeline: build → eval_launch
+2026-02-24 23:41:32,885 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:41:34,394 [INFO] src.stages.stage_eval_launch: Starting backend: python run.py --api-port 8001
+2026-02-24 23:41:34,402 [INFO] src.stages.stage_eval_launch: Starting frontend: npm run dev
+2026-02-24 23:41:34,410 [INFO] src.stages.stage_eval_launch: Waiting for eval system health check (120s timeout)...
+2026-02-24 23:41:36,491 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:41:42,878 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:41:48,764 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:41:54,636 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:42:00,499 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:42:06,643 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:42:12,143 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:42:17,156 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:42:22,560 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:42:27,993 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:42:35,874 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:42:41,324 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:42:43,324 [INFO] src.pipeline: Pipeline cleanup complete.

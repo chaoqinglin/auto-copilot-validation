@@ -1,0 +1,149 @@
+INFO:     Will watch for changes in these directories: ['C:\\workspace\\projects\\multi-node\\pluribus\\eval-system-thunderScale\\server']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [24784] using WatchFiles
+C:\Users\chaoqing\AppData\Local\miniforge3\Lib\site-packages\pydantic\_internal\_fields.py:149: UserWarning: Field "model_path" has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+C:\Users\chaoqing\AppData\Local\miniforge3\Lib\site-packages\pydantic\_internal\_fields.py:149: UserWarning: Field "model_name" has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [30272]
+INFO:     Waiting for application startup.
+2026-02-24 23:55:51,110 - app.main - INFO - Starting LLM Evaluation Server...
+2026-02-24 23:55:51,140 - app.services.task_executor - INFO - Loaded 65 tasks from history
+2026-02-24 23:55:51,140 - app.services.task_executor - INFO - Task executor service started, worker running: True, eval_system_dir: C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale
+2026-02-24 23:55:51,140 - app.main - INFO - Task executor service started, max_parallel=3
+2026-02-24 23:55:51,141 - app.main - INFO - Looking for agent config at: C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\config\server_agents.yaml
+2026-02-24 23:55:51,142 - app.main - INFO - Loaded agent config: [{'agent_id': 'win-ptl', 'host': '10.239.153.51', 'port': 8001, 'platform': 'windows', 'soc': 'PTL'}, {'agent_id': 'win-ptl-1', 'host': '10.239.153.64', 'port': 8001, 'platform': 'windows', 'soc': 'PTL'}, {'agent_id': 'linux-arl', 'host': '10.239.154.51', 'port': 8001, 'platform': 'linux', 'soc': 'ARL'}, {'agent_id': 'linux-arl-1', 'host': '10.239.153.86', 'port': 8001, 'platform': 'linux', 'soc': 'ARL'}]
+2026-02-24 23:55:51,142 - app.services.agent_monitor - INFO - Agent added: win-ptl (10.239.153.51:8001)
+2026-02-24 23:55:51,142 - app.services.agent_monitor - INFO - Agent added: win-ptl-1 (10.239.153.64:8001)
+2026-02-24 23:55:51,142 - app.services.agent_monitor - INFO - Agent added: linux-arl (10.239.154.51:8001)
+2026-02-24 23:55:51,142 - app.services.agent_monitor - INFO - Agent added: linux-arl-1 (10.239.153.86:8001)
+2026-02-24 23:55:51,142 - app.main - INFO - Agent monitor initialized with 4 agents: ['win-ptl', 'win-ptl-1', 'linux-arl', 'linux-arl-1']
+2026-02-24 23:55:51,143 - app.services.generic_task_service - INFO - Loaded 2 generic tasks from history
+2026-02-24 23:55:51,143 - app.main - INFO - Generic task service initialized with 4 agents
+2026-02-24 23:55:51,143 - app.services.scheduler - INFO - Scheduler service started
+2026-02-24 23:55:51,143 - app.main - INFO - Scheduler service initialized and started
+2026-02-24 23:55:51,143 - app.services.execution_mode - INFO - Loaded execution mode: single
+2026-02-24 23:55:51,144 - app.services.execution_mode - INFO - ExecutionModeService initialized
+2026-02-24 23:55:51,144 - app.main - INFO - Execution mode service initialized, current mode: single
+2026-02-24 23:55:51,146 - app.services.group_manager - INFO - Loading 2 groups from config
+2026-02-24 23:55:51,146 - app.services.group_manager - INFO - Loaded group: win-ptl-group
+2026-02-24 23:55:51,146 - app.services.group_manager - INFO - Loaded group: linux-ARL-group
+2026-02-24 23:55:51,146 - app.services.group_manager - INFO - Successfully loaded 2 groups
+2026-02-24 23:55:51,161 - app.services.group_manager - INFO - Updated group in database: win-ptl-group
+2026-02-24 23:55:51,161 - app.services.group_manager - INFO - Updated group in database: linux-ARL-group
+2026-02-24 23:55:51,162 - app.services.group_manager - INFO - GroupManagerService initialized
+2026-02-24 23:55:51,162 - app.services.group_manager - INFO - Group monitor started
+2026-02-24 23:55:51,162 - app.main - INFO - Group manager initialized with 2 groups
+2026-02-24 23:55:51,162 - app.services.agent_occupancy - INFO - AgentOccupancyManager initialized
+2026-02-24 23:55:51,162 - app.services.agent_readiness - INFO - AgentReadinessChecker initialized
+2026-02-24 23:55:51,162 - app.services.task_wait_queue - INFO - TaskWaitQueueManager initialized
+2026-02-24 23:55:51,165 - app.services.group_config - INFO - GroupConfigParser initialized, found 2 groups
+2026-02-24 23:55:51,165 - app.services.task_scheduler - INFO - TaskScheduler initialized
+2026-02-24 23:55:51,165 - app.main - INFO - Agent-based task scheduler initialized
+2026-02-24 23:55:51,165 - app.main - INFO - Server started successfully
+2026-02-24 23:55:51,165 - app.services.task_executor - INFO - Task worker started
+2026-02-24 23:55:51,186 - app.services.agent_monitor - INFO - Agent monitor service started
+INFO:     Application startup complete.
+2026-02-24 23:55:51,252 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:55:51,308 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:55:53,441 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-24 23:55:53,442 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-24 23:55:55,656 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:56:25,715 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:56:25,769 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:56:27,883 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-24 23:56:27,884 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-24 23:56:30,108 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:56:56,454 - app.services.eval_orchestrator - INFO - Loaded 6 historical tasks
+INFO:     ('127.0.0.1', 51888) - "WebSocket /ws" [accepted]
+2026-02-24 23:56:57,296 - app.websocket - INFO - WebSocket client connected: client_1771948617.296648_2238228462384
+INFO:     connection open
+2026-02-24 23:56:57,772 - app.routers.agents - WARNING - Failed to get eval tasks count for win-ptl: type object 'Task' has no attribute 'agent_id'
+2026-02-24 23:56:57,773 - app.routers.agents - WARNING - Failed to get eval tasks count for win-ptl-1: type object 'Task' has no attribute 'agent_id'
+2026-02-24 23:56:57,773 - app.routers.agents - WARNING - Failed to get eval tasks count for linux-arl: type object 'Task' has no attribute 'agent_id'
+2026-02-24 23:56:57,773 - app.routers.agents - WARNING - Failed to get eval tasks count for linux-arl-1: type object 'Task' has no attribute 'agent_id'
+2026-02-24 23:57:00,153 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:57:00,188 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:57:02,302 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-24 23:57:02,303 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-24 23:57:03,018 - app.routers.agents - WARNING - Failed to get eval tasks count for win-ptl: type object 'Task' has no attribute 'agent_id'
+2026-02-24 23:57:03,018 - app.routers.agents - WARNING - Failed to get eval tasks count for win-ptl-1: type object 'Task' has no attribute 'agent_id'
+2026-02-24 23:57:03,018 - app.routers.agents - WARNING - Failed to get eval tasks count for linux-arl: type object 'Task' has no attribute 'agent_id'
+2026-02-24 23:57:03,018 - app.routers.agents - WARNING - Failed to get eval tasks count for linux-arl-1: type object 'Task' has no attribute 'agent_id'
+2026-02-24 23:57:04,525 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:57:13,104 - app.routers.agents - WARNING - Failed to get eval tasks count for win-ptl: type object 'Task' has no attribute 'agent_id'
+2026-02-24 23:57:13,104 - app.routers.agents - WARNING - Failed to get eval tasks count for win-ptl-1: type object 'Task' has no attribute 'agent_id'
+2026-02-24 23:57:13,105 - app.routers.agents - WARNING - Failed to get eval tasks count for linux-arl: type object 'Task' has no attribute 'agent_id'
+2026-02-24 23:57:13,105 - app.routers.agents - WARNING - Failed to get eval tasks count for linux-arl-1: type object 'Task' has no attribute 'agent_id'
+2026-02-24 23:57:34,599 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:57:34,659 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:57:36,807 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-24 23:57:36,808 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-24 23:57:39,000 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:58:09,079 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:58:09,139 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:58:11,242 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-24 23:58:11,242 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-24 23:58:13,484 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:58:43,548 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:58:43,594 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:58:45,705 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-24 23:58:45,705 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-24 23:58:47,917 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:59:18,000 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:59:18,084 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:59:20,182 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-24 23:59:20,182 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-24 23:59:22,262 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:59:52,281 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:59:52,293 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-24 23:59:54,390 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-24 23:59:54,392 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-24 23:59:56,465 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:00:26,490 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:00:26,509 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:00:28,619 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-25 00:00:28,620 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-25 00:00:30,696 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:01:00,724 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:01:00,734 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:01:02,830 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-25 00:01:02,830 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-25 00:01:04,901 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:01:34,934 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:01:34,960 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:01:37,063 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-25 00:01:37,063 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-25 00:01:39,135 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:02:09,150 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:02:09,163 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:02:11,258 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-25 00:02:11,258 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-25 00:02:13,345 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:02:43,370 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:02:43,380 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:02:45,474 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-25 00:02:45,475 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-25 00:02:47,537 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:03:17,578 - httpx - INFO - HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:03:17,593 - httpx - INFO - HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:03:19,684 - httpx - INFO - HTTP Request: POST http://10.239.153.51:8001/api/v1/tbt/check "HTTP/1.1 200 OK"
+2026-02-25 00:03:19,688 - app.services.group_manager - INFO - TBT check for group win-ptl-group: connected=True, error=None
+2026-02-25 00:03:21,772 - httpx - INFO - HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 00:03:42,312 - app.websocket - INFO - WebSocket client disconnected: client_1771948617.296648_2238228462384
+INFO:     connection closed
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-02-25 00:03:42,443 - app.main - INFO - Shutting down server...
+2026-02-25 00:03:42,443 - app.services.group_manager - INFO - Group monitor stopped
+2026-02-25 00:03:42,443 - app.main - INFO - Group manager stopped
+2026-02-25 00:03:42,444 - app.services.scheduler - INFO - Scheduler service stopped
+2026-02-25 00:03:42,459 - app.services.task_executor - INFO - Task executor service stopped
+2026-02-25 00:03:42,459 - app.services.task_executor - INFO - Task worker cancelled
+2026-02-25 00:03:42,459 - app.main - INFO - Server shutdown complete
+INFO:     Application shutdown complete.
+INFO:     Finished server process [30272]

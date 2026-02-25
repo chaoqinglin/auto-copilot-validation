@@ -1,0 +1,97 @@
+{
+  "run_id": "20260224_233259",
+  "state": "done",
+  "started_at": "2026-02-24T23:32:59.318688",
+  "completed_at": "2026-02-24T23:33:11.466672",
+  "stage_results": {
+    "code_sync": {
+      "stage": "code_sync",
+      "status": "success",
+      "data": {
+        "has_new_code": false,
+        "old_head": "b4a961f2323f12d6208ff9930a11e323cabf49ba",
+        "new_head": "b4a961f2323f12d6208ff9930a11e323cabf49ba",
+        "new_commits": [],
+        "diff_summary": "",
+        "diff_stat": ""
+      },
+      "errors": [],
+      "duration_seconds": 12.139983892440796,
+      "timestamp": "2026-02-24T23:33:11.463673"
+    }
+  },
+  "trigger": "manual",
+  "config_snapshot": {
+    "repository": {
+      "path": "../pluribus-pbs",
+      "remote": "origin",
+      "branch": "pbs-upstream-cff777f",
+      "clone_url": "https://github.com/intel-analytics/pluribus.git"
+    },
+    "scheduler": {
+      "enabled": true,
+      "interval_days": 2,
+      "cron": "0 2 */2 * *"
+    },
+    "code_sync": {
+      "max_retries": 3,
+      "retry_delay": 60
+    },
+    "build": {
+      "script": "../script/pluribus-pbs_build_release.bat",
+      "timeout_seconds": 3600,
+      "error_patterns": [
+        "error C\\d+",
+        "LNK\\d+",
+        "fatal error",
+        "FAILED:"
+      ]
+    },
+    "eval_system": {
+      "server_dir": "../pluribus/eval-system-thunderScale",
+      "backend_cmd": "python run.py --api-port 8001",
+      "frontend_cmd": "npm run dev",
+      "health_url": "http://localhost:8001/health",
+      "startup_timeout": 120
+    },
+    "tests": {
+      "eval_config": "../pluribus/eval-system-thunderScale/config/eval_config.yaml",
+      "report_config": "../pluribus/eval-system-thunderScale/config/report_config.yaml",
+      "tasks_dir": "../pluribus/eval-system-thunderScale/tasks",
+      "reports_dir": "../pluribus/eval-system-thunderScale/reports",
+      "scripts_dir": "../pluribus/eval-system-thunderScale/scripts",
+      "run_single": true,
+      "run_group": true,
+      "report_cmd": "",
+      "quality_thresholds": {
+        "printable_ratio": 0.9,
+        "ppl_delta_threshold": 5.0
+      }
+    },
+    "timeouts": {
+      "test_timeout": 7200,
+      "report_timeout": 600
+    },
+    "copilot": {
+      "model": "gpt-4.1",
+      "streaming": true,
+      "analysis_confidence_threshold": 0.7,
+      "max_analysis_retries": 2
+    },
+    "github": {
+      "upstream_repo": "ggml-org/llama.cpp",
+      "fork_repo": "intel-analytics/pluribus",
+      "pr_base_branch": "pbs-upstream-cff777f",
+      "pr_draft": true,
+      "pr_labels": [
+        "auto-ci",
+        "needs-review"
+      ]
+    },
+    "output": {
+      "runs_dir": "./runs",
+      "logs_dir": "./logs",
+      "max_runs_keep": 30
+    }
+  }
+}

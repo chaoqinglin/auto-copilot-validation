@@ -1,0 +1,96 @@
+2026-02-24 23:53:09,063 [INFO] src.stages.stage_eval_launch: Starting backend: uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
+2026-02-24 23:53:09,064 [INFO] src.stages.stage_eval_launch: Backend cwd: C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\server
+2026-02-24 23:53:12,615 [INFO] src.stages.stage_eval_launch: Starting frontend: npm run dev
+2026-02-24 23:53:12,615 [INFO] src.stages.stage_eval_launch: Frontend cwd: C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\server\frontend
+2026-02-24 23:53:12,624 [INFO] src.stages.stage_eval_launch: Waiting for eval system health check (120s timeout)...
+2026-02-24 23:55:49,455 [INFO] src.stages.stage_eval_launch: Health check: not ready — ConnectError
+2026-02-24 23:55:49,455 [INFO] src.stages.stage_eval_launch: Starting backend: uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
+2026-02-24 23:55:49,455 [INFO] src.stages.stage_eval_launch: Backend cwd: C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\server
+2026-02-24 23:55:49,468 [INFO] src.stages.stage_eval_launch: Backend started (PID=35976), logs → C:\workspace\projects\multi-node\auto-copilot\logs\backend_stdout.log
+2026-02-24 23:55:52,469 [INFO] src.stages.stage_eval_launch: Starting frontend: npm run dev
+2026-02-24 23:55:52,469 [INFO] src.stages.stage_eval_launch: Frontend cwd: C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\server\frontend
+2026-02-24 23:55:52,498 [INFO] src.stages.stage_eval_launch: Waiting for eval system health check (120s timeout)...
+2026-02-24 23:55:54,569 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 200 OK"
+2026-02-24 23:55:54,570 [INFO] src.stages.stage_eval_launch: Health check: HTTP 200 — service is running
+2026-02-24 23:55:54,570 [INFO] src.stages.stage_eval_launch: Eval system is ready! (attempt 1)
+2026-02-24 23:55:54,570 [INFO] __main__: Eval system is running. Press Ctrl+C to stop.
+2026-02-24 23:56:43,836 [INFO] httpx: HTTP Request: GET http://localhost:8001/health "HTTP/1.1 403 Forbidden"
+2026-02-24 23:56:45,433 [INFO] src.stages.stage_eval_launch: Health check: HTTP 403 — service is running
+2026-02-24 23:56:45,434 [INFO] src.stages.stage_eval_launch: Eval system is already running.
+2026-02-24 23:56:45,434 [INFO] __main__: Eval system is running. Press Ctrl+C to stop.
+2026-02-25 00:00:34,399 [INFO] src.stages.stage_run_tests: === Running PBS Single Agent Test ===
+2026-02-25 00:00:34,400 [INFO] src.stages.stage_run_tests: Executing: python ..\pluribus\eval-system-thunderScale\scripts\generate_single_pbs_result.py --config ../pluribus/eval-system-thunderScale/config/eval_config.yaml
+2026-02-25 00:00:34,480 [INFO] src.utils.log_collector: Collected 2 test errors from ..\pluribus\eval-system-thunderScale\tasks
+2026-02-25 00:00:34,481 [INFO] src.stages.stage_run_tests: pbs_single: exit_code=2, errors=2, success=False
+2026-02-25 00:00:34,481 [INFO] src.stages.stage_run_tests: === Running PBS Group (Multi-node) Test ===
+2026-02-25 00:00:34,481 [INFO] src.stages.stage_run_tests: Executing: python ..\pluribus\eval-system-thunderScale\scripts\generate_group_pbs_result.py --config ../pluribus/eval-system-thunderScale/config/eval_config.yaml
+2026-02-25 00:00:34,536 [INFO] src.utils.log_collector: Collected 2 test errors from ..\pluribus\eval-system-thunderScale\tasks
+2026-02-25 00:00:34,536 [INFO] src.stages.stage_run_tests: pbs_group: exit_code=2, errors=2, success=False
+2026-02-25 00:00:34,537 [INFO] __main__: ❌ Stage 'run_tests': failed (0.1s)
+2026-02-25 00:00:34,537 [INFO] __main__:   → PBS Single Agent test failed
+2026-02-25 00:00:34,537 [INFO] __main__:   → PBS Group test failed
+2026-02-25 00:02:12,924 [INFO] src.stages.stage_run_tests: === Running PBS Single Agent Test ===
+2026-02-25 00:02:12,924 [INFO] src.stages.stage_run_tests: Executing: python ..\pluribus\eval-system-thunderScale\scripts\generate_single_pbs_result.py --config ../pluribus/eval-system-thunderScale/config/eval_config.yaml
+2026-02-25 00:02:12,987 [INFO] src.utils.log_collector: Collected 2 test errors from ..\pluribus\eval-system-thunderScale\tasks
+2026-02-25 00:02:12,987 [INFO] src.stages.stage_run_tests: pbs_single: exit_code=2, errors=2, success=False
+2026-02-25 00:02:12,987 [INFO] src.stages.stage_run_tests: === Running PBS Group (Multi-node) Test ===
+2026-02-25 00:02:12,988 [INFO] src.stages.stage_run_tests: Executing: python ..\pluribus\eval-system-thunderScale\scripts\generate_group_pbs_result.py --config ../pluribus/eval-system-thunderScale/config/eval_config.yaml
+2026-02-25 00:02:13,044 [INFO] src.utils.log_collector: Collected 2 test errors from ..\pluribus\eval-system-thunderScale\tasks
+2026-02-25 00:02:13,044 [INFO] src.stages.stage_run_tests: pbs_group: exit_code=2, errors=2, success=False
+2026-02-25 00:02:13,044 [INFO] __main__: ❌ Stage 'run_tests': failed (0.1s)
+2026-02-25 00:02:13,045 [INFO] __main__:   → PBS Single Agent test failed
+2026-02-25 00:02:13,045 [INFO] __main__:   → PBS Group test failed
+2026-02-25 00:03:42,280 [INFO] src.stages.stage_eval_launch: Stopping backend (PID=35976)
+2026-02-25 00:03:42,283 [INFO] src.stages.stage_eval_launch: Stopping frontend (PID=29892)
+2026-02-25 00:03:42,286 [INFO] __main__: ✅ Stage 'eval_launch': success (9.2s)
+2026-02-25 00:05:22,816 [INFO] src.stages.stage_run_tests: === Running PBS Single Agent Test ===
+2026-02-25 00:05:22,816 [INFO] src.stages.stage_run_tests: Executing: python C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\scripts\generate_single_pbs_result.py --config C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\config\eval_config.yaml
+2026-02-25 00:05:23,232 [INFO] src.utils.log_collector: Collected 2 test errors from C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\tasks
+2026-02-25 00:05:23,233 [INFO] src.stages.stage_run_tests: pbs_single: exit_code=1, errors=2, success=False
+2026-02-25 00:05:23,233 [INFO] src.stages.stage_run_tests: === Running PBS Group (Multi-node) Test ===
+2026-02-25 00:05:23,233 [INFO] src.stages.stage_run_tests: Executing: python C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\scripts\generate_group_pbs_result.py --config C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\config\eval_config.yaml
+2026-02-25 00:05:23,662 [INFO] src.utils.log_collector: Collected 2 test errors from C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\tasks
+2026-02-25 00:05:23,663 [INFO] src.stages.stage_run_tests: pbs_group: exit_code=1, errors=2, success=False
+2026-02-25 00:05:23,663 [INFO] __main__: ❌ Stage 'run_tests': failed (0.8s)
+2026-02-25 00:05:23,663 [INFO] __main__:   → PBS Single Agent test failed
+2026-02-25 00:05:23,663 [INFO] __main__:   → PBS Group test failed
+2026-02-25 00:06:05,710 [INFO] src.stages.stage_run_tests: === Running PBS Single Agent Test ===
+2026-02-25 00:06:05,710 [INFO] src.stages.stage_run_tests: Executing: python C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\scripts\generate_single_pbs_result.py --config C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\config\eval_config.yaml
+2026-02-25 00:06:57,790 [INFO] src.stages.stage_run_tests: === Running PBS Single Agent Test ===
+2026-02-25 00:06:57,791 [INFO] src.stages.stage_run_tests: Executing: python C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\scripts\generate_single_pbs_result.py --config C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\config\eval_config.yaml
+2026-02-25 00:19:00,716 [INFO] src.utils.log_collector: Collected 2 test errors from C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\tasks
+2026-02-25 00:19:00,717 [INFO] src.stages.stage_run_tests: pbs_single: exit_code=0, errors=2, success=False
+2026-02-25 00:19:00,717 [INFO] src.stages.stage_run_tests: === Running PBS Group (Multi-node) Test ===
+2026-02-25 00:19:00,717 [INFO] src.stages.stage_run_tests: Executing: python C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\scripts\generate_group_pbs_result.py --config C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\config\eval_config.yaml
+2026-02-25 00:19:03,218 [INFO] src.utils.log_collector: Collected 2 test errors from C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\tasks
+2026-02-25 00:19:03,219 [INFO] src.stages.stage_run_tests: pbs_group: exit_code=0, errors=2, success=False
+2026-02-25 00:19:03,219 [INFO] __main__: ❌ Stage 'run_tests': failed (725.4s)
+2026-02-25 00:19:03,219 [INFO] __main__:   → PBS Single Agent test failed
+2026-02-25 00:19:03,220 [INFO] __main__:   → PBS Group test failed
+2026-02-25 00:20:09,250 [INFO] src.utils.log_collector: Collected 2 test errors from C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\tasks
+2026-02-25 00:20:09,251 [INFO] src.stages.stage_run_tests: pbs_single: exit_code=0, errors=2, success=False
+2026-02-25 00:20:09,251 [INFO] src.stages.stage_run_tests: === Running PBS Group (Multi-node) Test ===
+2026-02-25 00:20:09,251 [INFO] src.stages.stage_run_tests: Executing: python C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\scripts\generate_group_pbs_result.py --config C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\config\eval_config.yaml
+2026-02-25 00:20:11,753 [INFO] src.utils.log_collector: Collected 2 test errors from C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\tasks
+2026-02-25 00:20:11,754 [INFO] src.stages.stage_run_tests: pbs_group: exit_code=0, errors=2, success=False
+2026-02-25 00:20:11,754 [INFO] __main__: ❌ Stage 'run_tests': failed (846.0s)
+2026-02-25 00:20:11,754 [INFO] __main__:   → PBS Single Agent test failed
+2026-02-25 00:20:11,754 [INFO] __main__:   → PBS Group test failed
+2026-02-25 00:48:15,844 [INFO] __main__: ✅ Stage 'eval_launch': success (3.6s)
+2026-02-25 11:17:58,455 [INFO] src.stages.stage_run_tests: === Running PBS Single Agent Test ===
+2026-02-25 11:17:58,455 [INFO] src.stages.stage_run_tests: Executing: python C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\scripts\generate_single_pbs_result.py --config C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\config\eval_config.yaml
+2026-02-25 11:18:59,192 [INFO] src.utils.log_collector: Collected 0 test errors from C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\tasks
+2026-02-25 11:18:59,193 [INFO] src.stages.stage_run_tests: pbs_single: exit_code=0, errors=0, success=True
+2026-02-25 11:18:59,193 [INFO] src.stages.stage_run_tests: === Running PBS Group (Multi-node) Test ===
+2026-02-25 11:18:59,223 [INFO] httpx: HTTP Request: GET http://10.239.153.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 11:18:59,223 [INFO] src.stages.stage_run_tests:   ✔ win-ptl-group/server_agent (10.239.153.51:8001): HTTP 200
+2026-02-25 11:18:59,242 [INFO] httpx: HTTP Request: GET http://10.239.153.64:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 11:18:59,243 [INFO] src.stages.stage_run_tests:   ✔ win-ptl-group/client_agent (10.239.153.64:8001): HTTP 200
+2026-02-25 11:18:59,262 [INFO] httpx: HTTP Request: GET http://10.239.154.51:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 11:18:59,262 [INFO] src.stages.stage_run_tests:   ✔ linux-ARL-group/server_agent (10.239.154.51:8001): HTTP 200
+2026-02-25 11:18:59,280 [INFO] httpx: HTTP Request: GET http://10.239.153.86:8001/api/v1/status "HTTP/1.1 200 OK"
+2026-02-25 11:18:59,280 [INFO] src.stages.stage_run_tests:   ✔ linux-ARL-group/client_agent (10.239.153.86:8001): HTTP 200
+2026-02-25 11:18:59,280 [INFO] src.stages.stage_run_tests: Executing: python C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\scripts\generate_group_pbs_result.py --config C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\config\eval_config.yaml
+2026-02-25 11:18:59,730 [INFO] src.utils.log_collector: Collected 0 test errors from C:\workspace\projects\multi-node\pluribus\eval-system-thunderScale\tasks
+2026-02-25 11:18:59,730 [INFO] src.stages.stage_run_tests: pbs_group: exit_code=0, errors=0, success=True
+2026-02-25 11:18:59,731 [INFO] __main__: ✅ Stage 'run_tests': success (61.3s)

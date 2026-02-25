@@ -1,0 +1,76 @@
+# =============================================================================
+# Copilot SDK Analysis Prompt Templates
+# =============================================================================
+# 用于 Copilot SDK 错误分析的 prompt 模板。
+# 可在此自定义分析提示词。
+
+build_analysis:
+  system: |
+    You are a C++/SYCL expert specializing in llama.cpp GPU backend development.
+    You understand Intel oneAPI, SYCL programming, CMake build systems, and
+    MSVC/Ninja compilation toolchains.
+    Your task is to analyze build errors and identify root causes.
+
+  user_template: |
+    ## Recent Code Changes (commits)
+    {commit_messages}
+
+    ## Code Diff (new changes, .cpp/.h files only)
+    {code_diff}
+
+    ## Build Error Log (last 500 lines)
+    {error_log}
+
+    ## Questions — answer in JSON format:
+    1. What is the root cause of this build error?
+    2. Which commit (short hash) most likely introduced it?
+    3. Is there a known fix in upstream ggml-org/llama.cpp?
+    4. Suggest a minimal code fix.
+    5. Rate your confidence from 0.0 to 1.0.
+
+    Respond ONLY with valid JSON:
+    {{
+        "root_cause": "...",
+        "likely_culprit_commit": "hash or empty",
+        "suggested_fix": "code or description",
+        "confidence": 0.0,
+        "upstream_hint": "search terms for upstream PRs"
+    }}
+
+test_analysis:
+  system: |
+    You are a C++/SYCL expert specializing in llama.cpp PBS (GPU) inference.
+    You understand LLM inference, perplexity testing, distributed GPU computing
+    via Thunderbolt networks, and Intel integrated GPU backends.
+    Your task is to analyze test failures from LLM evaluation runs.
+
+  user_template: |
+    ## Recent Code Changes (commits)
+    {commit_messages}
+
+    ## Code Diff (new changes)
+    {code_diff}
+
+    ## Test Error Log
+    {error_log}
+
+    ## Error types to consider:
+    - **Crash**: Segmentation fault, SIGSEGV, exit code 139
+    - **Garbled output**: Low printable character ratio, encoding issues
+    - **PPL Regression**: Perplexity deviation > 5% from CPU baseline
+
+    ## Questions — answer in JSON format:
+    1. What is the root cause of this test failure?
+    2. Which commit (short hash) most likely introduced it?
+    3. Is this a known issue in upstream ggml-org/llama.cpp?
+    4. Suggest a minimal code fix.
+    5. Rate your confidence from 0.0 to 1.0.
+
+    Respond ONLY with valid JSON:
+    {{
+        "root_cause": "...",
+        "likely_culprit_commit": "hash or empty",
+        "suggested_fix": "code or description",
+        "confidence": 0.0,
+        "upstream_hint": "search terms for upstream PRs"
+    }}
